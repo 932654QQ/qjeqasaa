@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemini API Proxy Demo</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+    .container {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      color: #4285f4;
+    }
+    .input-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+    button {
+      background-color: #4285f4;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #3367d6;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background-color: #f9f9f9;
+    }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Gemini API Proxy Demo</h1>
+    <p>This demo shows how to use the Netlify proxy for Gemini API with key rotation.</p>
+    
+    <div class="input-group">
+      <label for="prompt">Enter your prompt:</label>
+      <textarea id="prompt" placeholder="Enter your prompt here...">Write a short poem about technology</textarea>
+    </div>
+    
+    <button onclick="sendRequest()">Send to Gemini</button>
+    
+    <div class="result">
+      <h3>Response:</h3>
+      <pre id="response">Waiting for your request...</pre>
+    </div>
+  </div>
+
+  <script>
+    async function sendRequest() {
+      const prompt = document.getElementById('prompt').value;
+      const responseElement = document.getElementById('response');
+      
+      responseElement.textContent = 'Sending request...';
+      
+      try {
+        // 使用我们的代理端点
+        const response = await fetch('/api/gemini/v1/models/gemini-pro:generateContent', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            contents: [{
+              parts: [{
+                text: prompt
+              }]
+            }]
+          })
+        });
+        
+        const data = await response.json();
+        responseElement.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        responseElement.textContent = 'Error: ' + error.message;
+      }
+    }
+  </script>
+</body>
+</html>

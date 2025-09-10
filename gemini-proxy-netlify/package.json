@@ -1,0 +1,12 @@
+{
+  "name": "gemini-proxy-netlify",
+  "version": "1.0.0",
+  "description": "Netlify proxy for Gemini API with key rotation",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo 'No build step required'"
+  },
+  "keywords": ["gemini", "api", "proxy", "netlify"],
+  "author": "Your Name",
+  "license": "MIT"
+}
